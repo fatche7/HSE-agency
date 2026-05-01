@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSE Agency – Hôtesses & Animateurs pour vos Événements en Algérie</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #007A3D;
+    --green2: #00a352;
+    --red: #D21034;
+    --dark: #0C0C0C;
+    --dark2: #141414;
+    --dark3: #1c1c1c;
+    --white: #FAFAFA;
+    --muted: rgba(250,250,250,0.5);
+    --border: rgba(255,255,255,0.07);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--white); font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+
+/* ── FLAG LINE TOP ── */
+.flag-line { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(–green) 50%, var(–red) 50%); z-index: 9999; }
+
+/* ── NAV ── */
+nav {
+position: fixed; top: 3px; left: 0; right: 0; z-index: 998;
+display: flex; align-items: center; justify-content: space-between;
+padding: 18px 60px;
+background: rgba(12,12,12,0.96);
+backdrop-filter: blur(16px);
+border-bottom: 1px solid var(–border);
+transition: border-color 0.3s;
+}
+.nav-logo { font-family: ‘Bebas Neue’, sans-serif; font-size: 2rem; letter-spacing: 0.15em; color: var(–white); text-decoration: none; }
+.nav-logo span { color: var(–green); }
+.nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+.nav-links a { color: var(–muted); text-decoration: none; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(–white); }
+.nav-cta { background: var(–green) !important; color: var(–white) !important; padding: 10px 26px; border-radius: 4px; }
+.nav-cta:hover { background: var(–green2) !important; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+text-align: center; padding: 150px 60px 100px;
+position: relative; overflow: hidden;
+}
+.orb { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
+.orb1 { width: 580px; height: 580px; background: rgba(0,122,61,0.16); top: -120px; left: -120px; animation: drift1 13s ease-in-out infinite alternate; }
+.orb2 { width: 420px; height: 420px; background: rgba(210,16,52,0.1); bottom: -80px; right: -80px; animation: drift2 11s ease-in-out infinite alternate; }
+@keyframes drift1 { from { transform: translate(0,0); } to { transform: translate(80px,60px); } }
+@keyframes drift2 { from { transform: translate(0,0); } to { transform: translate(-60px,-50px); } }
+.hero-grid { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 60px 60px; }
+
+.hero-inner { position: relative; z-index: 2; max-width: 900px; }
+
+.hero-eyebrow {
+display: inline-flex; align-items: center; gap: 10px;
+background: rgba(0,122,61,0.12); border: 1px solid rgba(0,122,61,0.4); border-radius: 100px;
+padding: 8px 20px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(–green2);
+margin-bottom: 36px; opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+}
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(–green); animation: blink 1.4s infinite; }
+@keyframes blink { 0%,100%{opacity:1;}50%{opacity:0.2;} }
+
+.hero-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(3.8rem, 9vw, 8rem); line-height: 0.92; letter-spacing: 0.03em;
+margin-bottom: 30px; opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+}
+.line-green { color: var(–green); display: block; }
+.line-white { display: block; }
+
+.hero-sub {
+font-size: 1.05rem; line-height: 1.8; color: var(–muted);
+max-width: 700px; margin: 0 auto 48px;
+opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-sub strong { color: var(–white); font-weight: 700; }
+
+.hero-btns {
+display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+opacity: 0; animation: fadeUp 0.8s 0.7s forwards; margin-bottom: 72px;
+}
+.btn {
+display: inline-block; padding: 16px 40px;
+font-family: ‘Outfit’, sans-serif; font-size: 0.85rem; font-weight: 700;
+letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+border-radius: 5px; transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+cursor: pointer; border: none;
+}
+.btn-green { background: var(–green); color: var(–white); box-shadow: 0 8px 32px rgba(0,122,61,0.4); }
+.btn-green:hover { background: var(–green2); transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,122,61,0.55); }
+.btn-ghost { background: transparent; color: var(–white); border: 1.5px solid rgba(255,255,255,0.2); }
+.btn-ghost:hover { border-color: var(–white); transform: translateY(-3px); }
+
+.trust-bar {
+display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap;
+opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+}
+.trust-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.trust-num { font-family: ‘Bebas Neue’, sans-serif; font-size: 2.6rem; color: var(–green); letter-spacing: 0.05em; line-height: 1; }
+.trust-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(–muted); }
+.trust-sep { width: 1px; height: 50px; background: var(–border); }
+
+/* ── MARQUEE ── */
+.marquee-strip { overflow: hidden; padding: 0; }
+.marquee-inner { display: flex; }
+.marquee-half {
+display: flex; align-items: center;
+padding: 22px 0;
+}
+.marquee-half:first-child { background: var(–green); animation: marquee 24s linear infinite; }
+.marquee-half:last-child { background: var(–red); animation: marquee 24s linear infinite; }
+.marquee-track { display: flex; gap: 48px; align-items: center; white-space: nowrap; }
+.marquee-item { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; flex-shrink: 0; display: flex; align-items: center; gap: 16px; }
+.marquee-item::after { content: ‘✦’; opacity: 0.6; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── SECTIONS ── */
+section { padding: 110px 60px; }
+.section-tag { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(–green); margin-bottom: 14px; }
+.section-title { font-family: ‘Bebas Neue’, sans-serif; font-size: clamp(2.4rem, 5vw, 4.2rem); letter-spacing: 0.04em; line-height: 1.05; margin-bottom: 18px; }
+.section-sub { font-size: 1rem; color: var(–muted); line-height: 1.75; max-width: 560px; }
+
+/* ── EXPERIENCE BAND ── */
+.xp-band {
+background: var(–dark2);
+border-top: 1px solid rgba(0,122,61,0.2);
+border-bottom: 1px solid rgba(0,122,61,0.2);
+padding: 60px;
+display: grid; grid-template-columns: 1fr 2px 1fr; gap: 60px; align-items: center;
+}
+.xp-left { text-align: center; }
+.xp-years {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 8rem; line-height: 1; color: var(–green); letter-spacing: 0.05em;
+text-shadow: 0 0 60px rgba(0,122,61,0.4);
+}
+.xp-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(–muted); margin-top: 4px; }
+.xp-divider { background: var(–border); height: 100%; min-height: 120px; }
+.xp-right {}
+.xp-right h3 { font-family: ‘Bebas Neue’, sans-serif; font-size: 2.2rem; letter-spacing: 0.06em; margin-bottom: 16px; }
+.xp-right p { font-size: 0.95rem; color: var(–muted); line-height: 1.8; margin-bottom: 24px; }
+.xp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.xp-tag {
+background: rgba(0,122,61,0.1); border: 1px solid rgba(0,122,61,0.3); border-radius: 100px;
+padding: 6px 16px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(–green2);
+}
+
+/* ── PROBLEM / SOLUTION ── */
+.problem-section { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.problem-list { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+.problem-item {
+display: flex; align-items: flex-start; gap: 16px;
+background: var(–dark3); border: 1px solid var(–border); border-radius: 10px;
+padding: 20px 22px; transition: border-color 0.3s;
+}
+.problem-item:hover { border-color: var(–green); }
+.problem-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+.problem-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+.problem-item p { font-size: 0.82rem; color: var(–muted); line-height: 1.55; }
+
+.solution-box {
+background: var(–dark2); border: 1px solid var(–border); border-radius: 16px;
+padding: 48px 44px; position: relative; overflow: hidden;
+}
+.solution-box::before { content: ‘’; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(to bottom, var(–green), var(–red)); }
+.big-quote { font-family: ‘Bebas Neue’, sans-serif; font-size: 5rem; color: var(–green); opacity: 0.12; line-height: 1; margin-bottom: -20px; }
+.solution-box blockquote { font-size: 1.2rem; font-weight: 300; line-height: 1.8; color: var(–white); margin-bottom: 36px; }
+.solution-box blockquote strong { color: var(–green); font-weight: 700; }
+.solution-checks { display: flex; flex-direction: column; gap: 12px; }
+.check-item { display: flex; align-items: center; gap: 12px; font-size: 0.88rem; font-weight: 500; }
+.chk { width: 22px; height: 22px; border-radius: 50%; background: var(–green); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; }
+
+/* ── SERVICES ── */
+.services-section { background: var(–dark2); }
+.services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 24px; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.service-card {
+background: var(–dark3); border: 1px solid var(–border); border-radius: 14px;
+padding: 36px 30px; position: relative; overflow: hidden;
+transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; cursor: default;
+}
+.service-card::after { content: ‘’; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(–green), var(–red)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
+.service-card:hover { transform: translateY(-6px); border-color: rgba(0,122,61,0.35); box-shadow: 0 20px 60px rgba(0,122,61,0.12); }
+.service-card:hover::after { transform: scaleX(1); }
+.service-num { font-family: ‘Bebas Neue’, sans-serif; font-size: 4rem; color: rgba(0,122,61,0.1); line-height: 1; margin-bottom: 12px; }
+.service-icon { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+.service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+.service-card p { font-size: 0.82rem; color: var(–muted); line-height: 1.65; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.tag { background: rgba(0,122,61,0.1); border: 1px solid rgba(0,122,61,0.25); border-radius: 100px; padding: 4px 12px; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(–green2); }
+
+/* ── HOW IT WORKS ── */
+.how-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 60px; position: relative; }
+.how-steps::before { content: ‘’; position: absolute; top: 38px; left: 12.5%; right: 12.5%; height: 1px; background: linear-gradient(to right, transparent, var(–green), transparent); }
+.step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; }
+.step-num {
+width: 76px; height: 76px; border-radius: 50%;
+background: var(–dark3); border: 2px solid var(–green);
+display: flex; align-items: center; justify-content: center;
+font-family: ‘Bebas Neue’, sans-serif; font-size: 1.8rem; color: var(–green);
+margin-bottom: 24px; position: relative; z-index: 2; transition: background 0.3s, color 0.3s;
+}
+.step:hover .step-num { background: var(–green); color: var(–white); }
+.step h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; }
+.step p { font-size: 0.8rem; color: var(–muted); line-height: 1.6; }
+
+/* ── PROOF BAND ── */
+.proof-band {
+background: var(–dark3); border-top: 1px solid var(–border); border-bottom: 1px solid var(–border);
+padding: 60px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center;
+}
+.proof-num { font-family: ‘Bebas Neue’, sans-serif; font-size: 3.5rem; color: var(–green); letter-spacing: 0.05em; line-height: 1; }
+.proof-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(–muted); margin-top: 8px; }
+
+/* ── FORM ── */
+.form-section { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+.form-perks { display: flex; flex-direction: column; gap: 14px; margin-top: 40px; }
+.perk { display: flex; align-items: center; gap: 14px; font-size: 0.88rem; font-weight: 500; }
+.perk-dot { width: 10px; height: 10px; border-radius: 50%; background: var(–green); flex-shrink: 0; }
+.form-box { background: var(–dark2); border: 1px solid var(–border); border-radius: 16px; padding: 48px 44px; }
+.form-box h3 { font-family: ‘Bebas Neue’, sans-serif; font-size: 2rem; letter-spacing: 0.06em; margin-bottom: 8px; }
+.form-intro { font-size: 0.82rem; color: var(–muted); margin-bottom: 32px; line-height: 1.6; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(–muted); }
+.form-group input, .form-group select, .form-group textarea {
+background: var(–dark3); border: 1px solid var(–border); border-radius: 7px;
+padding: 13px 16px; font-family: ‘Outfit’, sans-serif; font-size: 0.88rem; color: var(–white);
+outline: none; transition: border-color 0.2s, box-shadow 0.2s; width: 100%;
+}
+.form-group select option { background: var(–dark3); }
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(–green); box-shadow: 0 0 0 3px rgba(0,122,61,0.15); }
+.form-group textarea { min-height: 110px; resize: vertical; }
+.form-submit {
+width: 100%; margin-top: 8px; padding: 17px;
+background: var(–green); color: var(–white); border: none; border-radius: 7px;
+font-family: ‘Outfit’, sans-serif; font-size: 0.9rem; font-weight: 700;
+letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+box-shadow: 0 8px 30px rgba(0,122,61,0.35);
+}
+.form-submit:hover { background: var(–green2); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,122,61,0.5); }
+.form-note { text-align: center; font-size: 0.72rem; color: var(–muted); margin-top: 14px; line-height: 1.5; }
+.success-msg {
+display: none; background: rgba(0,122,61,0.1); border: 1px solid rgba(0,122,61,0.35);
+border-radius: 8px; padding: 18px 20px; font-size: 0.88rem; color: var(–white);
+text-align: center; margin-top: 14px; line-height: 1.6;
+}
+
+/* ── FOOTER ── */
+footer { background: var(–dark2); border-top: 1px solid var(–border); padding: 50px 60px 30px; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; flex-wrap: wrap; gap: 30px; }
+.footer-logo { font-family: ‘Bebas Neue’, sans-serif; font-size: 2rem; letter-spacing: 0.15em; color: var(–white); text-decoration: none; }
+.footer-logo span { color: var(–green); }
+.footer-tagline { font-size: 0.78rem; color: var(–muted); margin-top: 8px; max-width: 300px; line-height: 1.6; }
+.footer-links { display: flex; gap: 60px; flex-wrap: wrap; }
+.footer-col h5 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(–green); margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { color: var(–muted); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(–white); }
+.footer-bottom { border-top: 1px solid var(–border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-bottom p { font-size: 0.75rem; color: var(–muted); }
+.footer-flag { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(–muted); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+nav { padding: 18px 24px; }
+.nav-links { display: none; }
+section { padding: 80px 24px; }
+.hero { padding: 130px 24px 80px; }
+.problem-section, .form-section { grid-template-columns: 1fr; gap: 48px; }
+.services-grid { grid-template-columns: 1fr; }
+.how-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+.how-steps::before { display: none; }
+.proof-band { grid-template-columns: 1fr 1fr; padding: 40px 24px; }
+.form-box { padding: 32px 24px; }
+.form-grid { grid-template-columns: 1fr; }
+.footer-top { flex-direction: column; }
+.trust-bar { gap: 20px; }
+.trust-sep { display: none; }
+.xp-band { grid-template-columns: 1fr; padding: 40px 24px; }
+.xp-divider { display: none; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="flag-line"></div>
+
+<!-- NAV -->
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">HSE<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Nos services</a></li>
+    <li><a href="#comment">Comment ça marche</a></li>
+    <li><a href="#contact" class="nav-cta">Demander un devis</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="live-dot"></span>
+      Agence événementielle — Algérie
+    </div>
+    <h1 class="hero-title">
+      <span class="line-white">VOTRE STAND,</span>
+      <span class="line-green">NOTRE ÉQUIPE.</span>
+    </h1>
+    <p class="hero-sub">
+      Vous exposez à un salon, une foire, un supermarché ou un événement professionnel en Algérie&nbsp;?<br>
+      <strong>HSE Agency vous fournit les hôtesses, hôtes et animateurs</strong> qui captent l'attention, engagent vos visiteurs et font rayonner votre marque.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-green">Demander un devis gratuit</a>
+      <a href="#services" class="btn btn-ghost">Voir nos prestations</a>
+    </div>
+    <div class="trust-bar">
+      <div class="trust-item">
+        <span class="trust-num">2 ANS</span>
+        <span class="trust-label">D'expérience terrain</span>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <span class="trust-num">48H</span>
+        <span class="trust-label">Délai de réponse</span>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <span class="trust-num">100%</span>
+        <span class="trust-label">Personnel qualifié</span>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <span class="trust-num">DZ</span>
+        <span class="trust-label">Partout en Algérie</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <div class="marquee-half" style="flex:1;">
+      <div class="marquee-track">
+        <span class="marquee-item">Salons Professionnels</span>
+        <span class="marquee-item">Foires &amp; Expositions</span>
+        <span class="marquee-item">Grandes Surfaces</span>
+        <span class="marquee-item">Événements Corporate</span>
+        <span class="marquee-item">Salons Professionnels</span>
+        <span class="marquee-item">Foires &amp; Expositions</span>
+        <span class="marquee-item">Grandes Surfaces</span>
+        <span class="marquee-item">Événements Corporate</span>
+      </div>
+    </div>
+    <div class="marquee-half" style="flex:1;">
+      <div class="marquee-track">
+        <span class="marquee-item">Animations Commerciales</span>
+        <span class="marquee-item">Accueil &amp; Orientation</span>
+        <span class="marquee-item">Hôtesses Algérie</span>
+        <span class="marquee-item">Animateurs Événements</span>
+        <span class="marquee-item">Animations Commerciales</span>
+        <span class="marquee-item">Accueil &amp; Orientation</span>
+        <span class="marquee-item">Hôtesses Algérie</span>
+        <span class="marquee-item">Animateurs Événements</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE SECTION -->
+
+<div class="xp-band">
+  <div class="xp-left">
+    <div class="xp-years">2</div>
+    <div class="xp-label">Ans d'expérience dans l'événementiel</div>
+  </div>
+  <div class="xp-divider"></div>
+  <div class="xp-right">
+    <h3>Une équipe qui connaît le terrain</h3>
+    <p>
+      Les gérants de HSE Agency ne sont pas des débutants. Avec <strong>2 ans d'expérience directe dans l'événementiel algérien</strong>, ils connaissent les exigences des exposants, les spécificités des salons locaux comme la FIPA, Djazagro, Batimatec, et savent exactement quel profil mettre sur quel stand.
+    </p>
+    <div class="xp-tags">
+      <span class="xp-tag">Salons algériens</span>
+      <span class="xp-tag">Gestion d'équipes</span>
+      <span class="xp-tag">Briefing terrain</span>
+      <span class="xp-tag">Réactivité locale</span>
+      <span class="xp-tag">Réseau national</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLÈME / SOLUTION -->
+
+<section id="pourquoi">
+  <div class="problem-section">
+    <div class="problem-left">
+      <p class="section-tag">Le défi des exposants</p>
+      <h2 class="section-title">Vous exposez.<br>Qui gère votre stand&nbsp;?</h2>
+      <p class="section-sub">Participer à un salon ou une foire en Algérie ça coûte cher. Sans le bon personnel, vous perdez des contacts et des ventes.</p>
+      <div class="problem-list">
+        <div class="problem-item">
+          <span class="problem-icon">😓</span>
+          <div>
+            <h4>Votre équipe est débordée</h4>
+            <p>Gérer les visiteurs ET vos interlocuteurs clés en même temps sur un stand, c'est impossible.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <span class="problem-icon">🚶</span>
+          <div>
+            <h4>Les visiteurs passent sans s'arrêter</h4>
+            <p>Un stand sans animation ni accueil actif perd la majorité de ses contacts potentiels.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <span class="problem-icon">⚠️</span>
+          <div>
+            <h4>Recruter en urgence, c'est risqué</h4>
+            <p>Personnel non briefé, peu professionnel — ça nuit directement à votre image de marque.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="solution-box">
+      <div class="big-quote">"</div>
+      <blockquote>
+        Avec <strong>HSE Agency</strong>, vous avez un personnel <strong>prêt, briefé et professionnel</strong> — du premier bonjour au dernier contact qualifié.
+      </blockquote>
+      <div class="solution-checks">
+        <div class="check-item"><span class="chk">✓</span> Hôtesses &amp; hôtes formés à l'accueil commercial</div>
+        <div class="check-item"><span class="chk">✓</span> Animateurs qui captent et retiennent l'attention</div>
+        <div class="check-item"><span class="chk">✓</span> Personnel briefé sur votre marque et vos produits</div>
+        <div class="check-item"><span class="chk">✓</span> Disponible partout en Algérie, sous 48h</div>
+        <div class="check-item"><span class="chk">✓</span> Gérants expérimentés qui assurent la qualité</div>
+        <div class="check-item"><span class="chk">✓</span> Devis gratuit &amp; sans engagement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services" class="services-section">
+  <div class="services-header">
+    <div>
+      <p class="section-tag">Ce qu'on fait</p>
+      <h2 class="section-title">Nos prestations</h2>
+    </div>
+    <p class="section-sub" style="max-width:340px;">Pour chaque type d'événement en Algérie, le profil parfaitement adapté.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">🏛️</span>
+      <h3>Salons Professionnels</h3>
+      <p>Hôtesses et hôtes pour vos stands lors des grands salons algériens : FIPA, Djazagro, Batimatec, SIM et bien d'autres.</p>
+      <div class="service-tags"><span class="tag">B2B</span><span class="tag">Accueil stand</span><span class="tag">Leads</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">🎡</span>
+      <h3>Foires &amp; Expositions</h3>
+      <p>Animateurs dynamiques pour la Foire d'Alger et les expositions régionales — capter le grand public et présenter vos produits.</p>
+      <div class="service-tags"><span class="tag">Grand public</span><span class="tag">Animation</span><span class="tag">Démo</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">🏬</span>
+      <h3>Supermarchés &amp; GMS</h3>
+      <p>Animations en grande surface : dégustations, démonstrations produits, promotions et jeux concours dans vos points de vente.</p>
+      <div class="service-tags"><span class="tag">Dégustation</span><span class="tag">Promo</span><span class="tag">Démo produit</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <span class="service-icon">🎤</span>
+      <h3>Animateurs &amp; Hôtes</h3>
+      <p>Des profils qui parlent en public, animent des jeux, présentent vos produits et créent de l'énergie autour de votre marque.</p>
+      <div class="service-tags"><span class="tag">Animation</span><span class="tag">Présentation</span><span class="tag">Énergie</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <span class="service-icon">🤝</span>
+      <h3>Événements Corporate</h3>
+      <p>Séminaires, conférences, soirées d'entreprise — un accueil soigné et professionnel qui valorise votre image.</p>
+      <div class="service-tags"><span class="tag">Séminaire</span><span class="tag">Conférence</span><span class="tag">Soirée</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <span class="service-icon">⚡</span>
+      <h3>Mission Urgente</h3>
+      <p>Besoin de dernière minute ? Grâce à notre réseau local, on mobilise le bon profil en moins de 48h partout en Algérie.</p>
+      <div class="service-tags"><span class="tag">Urgence 48h</span><span class="tag">Réactivité</span><span class="tag">Flexible</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section id="comment">
+  <div style="text-align:center; max-width:600px; margin:0 auto;">
+    <p class="section-tag">Simple &amp; rapide</p>
+    <h2 class="section-title">Comment ça marche&nbsp;?</h2>
+    <p class="section-sub" style="margin:0 auto;">De votre demande à J-jour, on s'occupe de tout.</p>
+  </div>
+  <div class="how-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Vous nous contactez</h4>
+      <p>Remplissez le formulaire ou appelez-nous. Gratuit &amp; sans engagement.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>On vous envoie un devis</h4>
+      <p>Sous 24-48h vous recevez une proposition claire avec profils et tarifs.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>On brief le personnel</h4>
+      <p>Votre marque, vos produits, votre message — tout est transmis avant l'événement.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Votre stand cartonne</h4>
+      <p>Le jour J votre équipe est là, pro et motivée. Vous faites votre business.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF NUMBERS -->
+
+<div class="proof-band">
+  <div class="proof-item">
+    <div class="proof-num">2 ANS</div>
+    <div class="proof-label">D'expérience événementielle</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">48H</div>
+    <div class="proof-label">Délai de mobilisation</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">100%</div>
+    <div class="proof-label">Personnel sélectionné</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">48W</div>
+    <div class="proof-label">Wilayas couvertes</div>
+  </div>
+</div>
+
+<!-- CONTACT FORM -->
+
+<section id="contact">
+  <div class="form-section">
+    <div class="form-left">
+      <p class="section-tag">Contactez-nous</p>
+      <h2 class="section-title">Vous exposez bientôt&nbsp;?<br>Parlons-en.</h2>
+      <p class="section-sub">Dites-nous où, quand et combien — on s'occupe du reste.</p>
+      <div class="form-perks">
+        <div class="perk"><span class="perk-dot"></span> Devis gratuit &amp; sans engagement</div>
+        <div class="perk"><span class="perk-dot"></span> Réponse sous 24 à 48h ouvrées</div>
+        <div class="perk"><span class="perk-dot"></span> Personnel disponible partout en Algérie</div>
+        <div class="perk"><span class="perk-dot"></span> Gérants expérimentés sur le terrain algérien</div>
+        <div class="perk"><span class="perk-dot"></span> Tarifs adaptés au marché local</div>
+      </div>
+    </div>
+    <div class="form-box">
+      <h3>Demande de devis</h3>
+      <p class="form-intro">Remplissez ce formulaire, nous revenons vers vous avec une proposition personnalisée.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Prénom *</label>
+          <input type="text" id="prenom" placeholder="Votre prénom">
+        </div>
+        <div class="form-group">
+          <label>Nom *</label>
+          <input type="text" id="nom" placeholder="Votre nom">
+        </div>
+        <div class="form-group">
+          <label>Entreprise *</label>
+          <input type="text" id="entreprise" placeholder="Nom de votre entreprise">
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" id="telephone" placeholder="05 00 00 00 00">
+        </div>
+        <div class="form-group full">
+          <label>Email *</label>
+          <input type="email" id="email" placeholder="votre@email.com">
+        </div>
+        <div class="form-group full">
+          <label>Type d'événement *</label>
+          <select id="type-event">
+            <option value="" disabled selected>Sélectionnez le type d'événement</option>
+            <option>Salon professionnel (FIPA, Djazagro, Batimatec...)</option>
+            <option>Foire d'Alger / Exposition régionale</option>
+            <option>Supermarché / Grande surface</option>
+            <option>Événement corporate / Séminaire</option>
+            <option>Animation commerciale</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date de l'événement</label>
+          <input type="date" id="date-event">
+        </div>
+        <div class="form-group">
+          <label>Wilaya / Ville</label>
+          <input type="text" id="lieu" placeholder="Alger, Oran, Constantine...">
+        </div>
+        <div class="form-group full">
+          <label>Décrivez votre besoin</label>
+          <textarea id="besoin" placeholder="Nombre de personnes, durée, type de mission souhaitée..."></textarea>
+        </div>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Envoyer ma demande →</button>
+      <p class="form-note">📩 Réponse sous 24 à 48h ouvrées. Aucun engagement.</p>
+      <div class="success-msg" id="success-msg">
+        ✅ <strong>Demande envoyée !</strong><br>
+        Merci ! L'équipe HSE Agency vous recontacte très bientôt.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="footer-logo">HSE<span>.</span></a>
+      <p class="footer-tagline">Hostess Service Évènement — votre partenaire en personnel événementiel partout en Algérie.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Salons professionnels</a></li>
+          <li><a href="#services">Foires &amp; expositions</a></li>
+          <li><a href="#services">Supermarchés / GMS</a></li>
+          <li><a href="#services">Événements corporate</a></li>
+          <li><a href="#services">Missions urgentes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#contact">Demander un devis</a></li>
+          <li><a href="mailto:contact@hseagency.dz">contact@hseagency.dz</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 HSE Agency – Hostess Service Évènement. Tous droits réservés.</p>
+    <div class="footer-flag">🇩🇿 Fièrement algérien</div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .step, .problem-item, .proof-item, .xp-band').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = `opacity 0.6s ${i * 0.06}s ease, transform 0.6s ${i * 0.06}s ease`;
+    observer.observe(el);
+  });
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.borderBottomColor =
+      window.scrollY > 50 ? 'rgba(0,122,61,0.3)' : 'rgba(255,255,255,0.07)';
+  });
+
+  function handleSubmit() {
+    const prenom = document.getElementById('prenom').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const entreprise = document.getElementById('entreprise').value.trim();
+    const typeEvent = document.getElementById('type-event').value;
+    if (!prenom || !email || !entreprise || !typeEvent) {
+      alert('Merci de remplir : prénom, email, entreprise et type d\'événement.');
+      return;
+    }
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = 'Envoi en cours...';
+    btn.disabled = true; btn.style.opacity = '0.7';
+    setTimeout(() => {
+      btn.style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    }, 1200);
+  }
+</script>
+
+</body>
+</html>
